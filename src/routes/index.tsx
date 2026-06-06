@@ -1,29 +1,59 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Toaster } from "@/components/ui/sonner";
+import { AppShell, type ViewKey } from "@/components/ironpeak/AppShell";
+import {
+  DashboardView,
+  WorkoutsView,
+  NutritionView,
+  WaterView,
+  MeasurementsView,
+  GoalsView,
+  AnalyticsView,
+  AchievementsView,
+  BmiView,
+  ProfileView,
+  SettingsView,
+} from "@/components/ironpeak/Views";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "IronPeak — Forge your fitness journey" },
+      {
+        name: "description",
+        content:
+          "Track workouts, nutrition, hydration, body measurements, goals and progress in one beautiful dashboard.",
+      },
+      { property: "og:title", content: "IronPeak — Forge your fitness journey" },
+      {
+        property: "og:description",
+        content: "All-in-one fitness dashboard for serious athletes.",
+      },
     ],
   }),
-  component: Index,
+  component: IronPeakApp,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function IronPeakApp() {
+  const [view, setView] = useState<ViewKey>("dashboard");
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Toaster theme="dark" position="top-right" richColors />
+      <AppShell view={view} setView={setView}>
+        {view === "dashboard" && <DashboardView setView={setView} />}
+        {view === "workouts" && <WorkoutsView />}
+        {view === "nutrition" && <NutritionView />}
+        {view === "water" && <WaterView />}
+        {view === "measurements" && <MeasurementsView />}
+        {view === "goals" && <GoalsView />}
+        {view === "analytics" && <AnalyticsView />}
+        {view === "achievements" && <AchievementsView />}
+        {view === "bmi" && <BmiView />}
+        {view === "profile" && <ProfileView />}
+        {view === "settings" && <SettingsView />}
+      </AppShell>
+    </>
   );
 }
